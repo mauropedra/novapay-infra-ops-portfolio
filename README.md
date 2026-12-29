@@ -3,7 +3,7 @@
 **Role:** Infrastructure & Operations Engineer · **Stack:** AWS · Claude Code · AI agents · AWS Systems Manager ·
 CloudWatch · Linux · Git/GitHub
 
- ![Solution architecture](architecture.png)
+ ![Solution architecture](architecture-new.png)
 
 ## The problem
 
