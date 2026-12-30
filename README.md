@@ -3,7 +3,9 @@
 **Role:** Infrastructure & Operations Engineer · **Stack:** AWS · Claude Code · AI agents · AWS Systems Manager ·
 CloudWatch · Linux · Git/GitHub
 
- ![Solution architecture](architecture-new.png)
+**Read the full story:** [Backups Had Been Dead for 43 Days and Nobody Knew](https://medium.com/@mauro.pedra/backups-had-been-dead-for-43-days-and-nobody-knew-an-aws-assessment-led-with-ai-agents-e441ed0149e3) (Medium, about 6 minutes)
+
+![Solution architecture](architecture-new.png)
 
 ## The problem
 
@@ -32,10 +34,13 @@ inventory, and the previous administrator had left. The request from engineering
 | 4 | No working backup for 43 days, and no copy outside the server | Backup folder + empty backup bucket | Payout records could not be recovered if the server failed |
 | 5 | No alarms on the checkout API | CloudWatch alarms | If checkout breaks, nobody is notified |
 
-- **Incident runbook:** `RUNBOOK.md`, one card per risk (symptom, how to confirm, safe fix, how to verify, who to
-  call), reviewed by a second, independent security review agent.
-- **Prioritized remediation plan:** `FINDINGS.md`, a one-page summary for engineering leadership, ordered by risk and
-  written in business terms (money, customers, data).
+- **Incident runbook:** one card per risk (symptom, how to confirm, safe fix, how to verify, who to call), reviewed by
+  a second, independent security review agent.
+- **Prioritized remediation plan:** a one-page summary for engineering leadership, ordered by risk and written in
+  business terms (money, customers, data).
+
+The assessment was read-only, so no fix has been applied: each one waits for approval from the system owner. The full
+runbook and findings are kept in a private repository because they contain account details. Excerpts are shown below.
 
 ## Evidence
 
@@ -71,13 +76,16 @@ documents shown are in Portuguese.
 
 - **Directing AI agents:** clear written rules matter more than clever prompts. Putting "read-only, no secrets, plan
   first" in `CLAUDE.md` made the agent's work predictable and easy to review.
-- **Reviewing an agent's plan:** read-only commands can still have side effects. Starting the legacy server minutes
-  before 18:00 let the duplicate payout run once more, so I now check timing and scheduled jobs before approving a plan.
+- **Reviewing an agent's plan:** read-only does not mean no consequences. We started the legacy server at 17:56, and at
+  18:00 the duplicate payout ran again. The server normally wakes up around that time, so it would probably have happened
+  anyway, but I had not asked the question. I now check the clock and the scheduled jobs before approving a plan.
 - **Legacy servers:** a job that reports success is not proof that it worked. The backup script said "success" every
   night while copying nothing, so a backup only counts once you have found the copy and tested a restore.
 
 ---
 
 Mauro Lourenço Pedra · [LinkedIn](https://www.linkedin.com/in/mauropedra/) · [Medium](https://medium.com/@mauro.pedra)
+
+**More about this project:** [Medium article](https://medium.com/@mauro.pedra/backups-had-been-dead-for-43-days-and-nobody-knew-an-aws-assessment-led-with-ai-agents-e441ed0149e3) · [LinkedIn post](https://lnkd.in/p/d2GQGq9Q)
 
 Built hands-on during the AI Agents Bootcamp (The Cloud Bootcamp).
